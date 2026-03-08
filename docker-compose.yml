@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  jellyfin-rss-feed:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "5086:5086"
+    environment:
+      - JELLYFIN_API_KEY=${JELLYFIN_API_KEY}
+      - JELLYFIN_URL=${JELLYFIN_URL:-http://192.168.0.67:8096}
+      - FEED_DAYS=${FEED_DAYS:-30}
+      - FEED_LIMIT=${FEED_LIMIT:-50}
+    restart: unless-stopped
